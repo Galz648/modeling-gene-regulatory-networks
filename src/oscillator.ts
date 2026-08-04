@@ -4,7 +4,7 @@ import {
     type State,
     rk4
 } from "./core.ts"
-import { getOrThrow } from '../utils.ts';
+import { getOrThrow } from './utils.ts';
 
 interface Gene {
     k: number, // rate of creation

@@ -1,10 +1,11 @@
+import type { Lesson } from "./lesson.ts"
 import { Chart } from 'chart.js/auto';
 import {
     type func,
     type State,
     rk4
 } from "./core.ts"
-import { getOrThrow } from '../utils.ts';
+import { getOrThrow } from './utils.ts';
 
 
 
@@ -65,5 +66,8 @@ new Chart(ctx, {
 });
 
 
-
-
+export const lesson: Lesson = {
+    run: () => {
+        console.log("Should display stuff")
+    }
+}
