@@ -15,15 +15,21 @@ bun run start
 Or equivalently:
 
 ```bash
-bun --hot ./entry.ts
+bun --hot ./server.ts
 ```
 
-Then open the URL Bun prints (usually `http://localhost:3000`). The page loads `index.html`, which mounts a Chart.js canvas and runs the lesson script.
+Then open the URL Bun prints (usually `http://localhost:3000`). The page loads `index.html` → `src/main.ts`, which runs the selected lesson on the canvas.
 
-To switch lessons, change the script `src` in `index.html`, for example:
+To switch lessons, change the import in `src/main.ts`:
 
-```html
-<script type="module" src="./src/repression-hill-function.ts"></script>
+```ts
+import { lesson } from "./repression-hill-function.ts"
+```
+
+Typecheck:
+
+```bash
+bun run typecheck
 ```
 
 This project was created using `bun init` in bun v1.2.19. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.

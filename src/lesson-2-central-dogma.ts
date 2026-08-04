@@ -1,95 +1,59 @@
+import type { Lesson } from "./lesson.ts"
 import { Chart } from 'chart.js/auto';
-// 1 gene simulation
-// Here we model the creation and degradation of mrna, and proteins, 
-// using ordinary different equations
+import {
+    type func,
+    type State,
+    rk4
+} from "./core.ts"
+import { getOrThrow } from './utils.ts';
 
-// initial conditions
-const y0 = [0, 0] // mrna, protein (y0 is a convention)
+// Lesson 2: central dogma — mRNA and protein ODEs
 
-// parameters of the differential equation
+const y0: State = [0, 0]
+
 const k_m = 0.2
 const gamma_m = 0.05
 const k_p = 1
 const gamma_p = 1
 
-
-const params: number[] = [k_m, gamma_m, k_p, gamma_p]
-
-
-type State = number[]; // #mrns, #proteins
-type func = (t: number, y: State) => State
-
-function rk4(
-    f: func,
-    y0: State,
-    t0: number,
-    dt: number,
-    steps: number
-) {
-    let t = t0;
-    let y = [...y0];
-
-    const trajectory: { t: number; y: State }[] = [];
-
-    for (let i = 0; i < steps; i++) {
-        trajectory.push({ t, y: [...y] });
-
-        const k1 = f(t, y);
-        const k2 = f(t + dt / 2, y.map((yi, j) => yi + dt * k1[j] / 2));
-        const k3 = f(t + dt / 2, y.map((yi, j) => yi + dt * k2[j] / 2));
-        const k4 = f(t + dt, y.map((yi, j) => yi + dt * k3[j]));
-
-        y = y.map(
-            (yi, j) =>
-                yi + (dt / 6) * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])
-        );
-
-        t += dt;
-        console.log({ t, y })
-    }
-
-    return trajectory;
+const f1: func = (_t: number, ys: State): State => {
+    return [
+        k_m - gamma_m * getOrThrow(ys, 0),
+        k_p - gamma_p * getOrThrow(ys, 1),
+    ]
 }
-const f1: func = (t: number, ys: number[]): State => {
-    // these two represent the right side of the differential equations, governing the creation and degradation of mrnas and proteins
-    return [k_m - gamma_m * ys[0], k_p - gamma_p * ys[1]]
-}
-const trajectory = rk4(f1, y0, 1, 1, 100)
 
+export const lesson: Lesson = {
+    name: "lesson-2-central-dogma",
+    run(canvas) {
+        const trajectory = rk4(f1, y0, 1, 1, 100)
 
-
-
-const ctx = document.getElementById("myChart") as HTMLCanvasElement;
-
-new Chart(ctx, {
-    type: "line",
-    data: {
-        datasets: [{
-            label: "mrna(t)",
-            data: trajectory.map(p => ({
-                x: p.t,
-                y: p.y[0]
-            })),
-            borderWidth: 1,
-        },
-        {
-            label: "protein(t)",
-            data: trajectory.map(p => ({
-                x: p.t,
-                y: p.y[1]
-            })),
-            borderWidth: 1,
-        }
-        ]
-    },
-    options: {
-        parsing: false,
-        scales: {
-            x: { type: "linear", position: "bottom" }
-        }
+        new Chart(canvas, {
+            type: "line",
+            data: {
+                datasets: [{
+                    label: "mrna(t)",
+                    data: trajectory.map(p => ({
+                        x: p.t,
+                        y: getOrThrow(p.y, 0)
+                    })),
+                    borderWidth: 1,
+                },
+                {
+                    label: "protein(t)",
+                    data: trajectory.map(p => ({
+                        x: p.t,
+                        y: getOrThrow(p.y, 1)
+                    })),
+                    borderWidth: 1,
+                }]
+            },
+            options: {
+                parsing: false,
+                scales: {
+                    x: { type: "linear", position: "bottom" }
+                }
+            }
+        });
     }
-});
-
-
-
-
+}
