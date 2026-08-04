@@ -1,6 +1,6 @@
 {
   "name": "modeling-gene-regulatory-networks",
-  "module": "index.ts",
+  "module": "entry.ts",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/bun": "latest",
@@ -9,6 +9,7 @@
     "typescript-eslint": "^8.56.0"
   },
   "scripts": {
+    "start": "bun --hot ./entry.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },

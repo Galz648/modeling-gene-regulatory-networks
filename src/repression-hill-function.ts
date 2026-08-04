@@ -3,7 +3,7 @@ import {
     type func,
     type State,
     rk4
-} from "../core.ts"
+} from "./core.ts"
 import { getOrThrow } from '../utils.ts';
 
 

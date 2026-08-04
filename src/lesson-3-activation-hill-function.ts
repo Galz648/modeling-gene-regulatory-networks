@@ -3,7 +3,7 @@ import {
     type func,
     type State,
     rk4
-} from "../utils.ts"
+} from "./core.ts"
 
 
 const params = {

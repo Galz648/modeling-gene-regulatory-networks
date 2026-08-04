@@ -3,7 +3,7 @@ import {
     type func,
     type State,
     rk4
-} from "../core.ts"
+} from "./core.ts"
 // 1 gene simulation
 // Here we model the creation and degradation of mrna, and proteins, 
 // using ordinary different equations

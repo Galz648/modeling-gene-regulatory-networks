@@ -1,4 +1,4 @@
-import { getOrThrow } from "./utils";
+import { getOrThrow } from "../utils.ts";
 
 
 export type State = number[]
