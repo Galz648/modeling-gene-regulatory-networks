@@ -1,11 +1,11 @@
 import type { Lesson } from "./lesson.ts"
-import { Chart } from 'chart.js/auto';
 import {
     type func,
     type State,
     rk4
 } from "./core.ts"
 import { getOrThrow } from './utils.ts';
+import { plotTrajectory } from "./plot.ts"
 
 // 1 gene simulation — creation and degradation of mRNA and proteins via ODEs
 
@@ -27,33 +27,6 @@ export const lesson: Lesson = {
     name: "central-dogma",
     run(canvas) {
         const trajectory = rk4(f1, y0, 1, 1, 100)
-
-        new Chart(canvas, {
-            type: "line",
-            data: {
-                datasets: [{
-                    label: "mrna(t)",
-                    data: trajectory.map(p => ({
-                        x: p.t,
-                        y: getOrThrow(p.y, 0)
-                    })),
-                    borderWidth: 1,
-                },
-                {
-                    label: "protein(t)",
-                    data: trajectory.map(p => ({
-                        x: p.t,
-                        y: getOrThrow(p.y, 1)
-                    })),
-                    borderWidth: 1,
-                }]
-            },
-            options: {
-                parsing: false,
-                scales: {
-                    x: { type: "linear", position: "bottom" }
-                }
-            }
-        });
+        plotTrajectory(canvas, trajectory, ["mrna(t)", "protein(t)"])
     }
 }

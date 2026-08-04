@@ -1,11 +1,11 @@
 import type { Lesson } from "./lesson.ts"
-import { Chart } from 'chart.js/auto';
 import {
     type func,
     type State,
     rk4
 } from "./core.ts"
 import { getOrThrow } from './utils.ts';
+import { plotTrajectory } from "./plot.ts"
 
 const params = {
     k_1: 0.5,
@@ -32,33 +32,6 @@ export const lesson: Lesson = {
     name: "activation-hill-function",
     run(canvas) {
         const trajectory = rk4(f2, y0, 0, 1, 200)
-
-        new Chart(canvas, {
-            type: "line",
-            data: {
-                datasets: [{
-                    label: "G1(t)",
-                    data: trajectory.map(p => ({
-                        x: p.t,
-                        y: getOrThrow(p.y, 0)
-                    })),
-                    borderWidth: 1,
-                },
-                {
-                    label: "G2(t)",
-                    data: trajectory.map(p => ({
-                        x: p.t,
-                        y: getOrThrow(p.y, 1)
-                    })),
-                    borderWidth: 1,
-                }]
-            },
-            options: {
-                parsing: false,
-                scales: {
-                    x: { type: "linear", position: "bottom" }
-                }
-            }
-        });
+        plotTrajectory(canvas, trajectory, ["G1(t)", "G2(t)"])
     }
 }
