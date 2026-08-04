@@ -3,7 +3,7 @@ import {
     type func,
     type State,
     rk4
-} from "../core.ts"
+} from "./core.ts"
 import { getOrThrow } from '../utils.ts';
 
 interface Gene {
@@ -69,7 +69,7 @@ const f2: func = (t: number, state: State): State => {
         const to_count = getOrThrow(state, interaction.to.i - 1)
 
 
-        let coefficient = 0
+        let coefficient;
         // function handle(action: Action) {
         if (interaction.action === "repression") {
             // here action is narrowed to "repression"
